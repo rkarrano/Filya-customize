@@ -1,0 +1,68 @@
+
+name: Build and publish FILYA pacman repository
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          pacman -Syu --noconfirm
+          pacman -S --needed --noconfirm \
+            cmake ninja qt6-base qt6-declarative
+
+      - name: Build package
+        run: |
+          useradd -m builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+          su builder -s /bin/bash -c \
+            "cd '$GITHUB_WORKSPACE' && makepkg --noconfirm --cleanbuild"
+
+      - name: Create pacman repository
+        run: |
+          mkdir -p public/x86_64
+          cp ./*.pkg.tar.zst public/x86_64/
+          repo-add public/x86_64/filya.db.tar.gz \
+            public/x86_64/*.pkg.tar.zst
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: filya-repository
+          path: public/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: filya-repository
+          path: public/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
