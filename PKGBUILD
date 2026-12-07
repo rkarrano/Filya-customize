@@ -1,4 +1,4 @@
-﻿
+
 # Maintainer: rkarrano <rkarzano at mail dot ru>
 
 pkgname=filya
