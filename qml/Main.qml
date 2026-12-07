@@ -255,8 +255,21 @@ ApplicationWindow {
                     Rectangle { anchors.fill: parent; radius: 25; color: "transparent"; border.color: "#33ffffff" }
                     Rectangle { width: 300; height: 300; radius: 150; x: parent.width-330; y: -110; color: "#228f70d5" }
                     Rectangle { width: 190; height: 190; radius: 95; x: parent.width-250; y: 15; color: "#228f70d5"; border.color: "#55ffffff"
-                        SequentialAnimation on rotation { loops: Animation.Infinite; NumberAnimation { from: -12; to: 12; duration: 5000; easing.type: Easing.InOutSine }
-            NumberAnimation { from: 12; to: -12; duration: 5000; easing.type: Easing.InOutSine } }
+                        SequentialAnimation on rotation {
+                            loops: Animation.Infinite
+                            NumberAnimation {
+                                from: -12
+                                to: 12
+                                duration: 5000
+                                easing.type: Easing.InOutSine
+                            }
+                            NumberAnimation {
+                                from: 12
+                                to: -12
+                                duration: 5000
+                                easing.type: Easing.InOutSine
+                            }
+                        }
                     }
                     RowLayout {
                         anchors.fill: parent; anchors.margins: 30
@@ -277,8 +290,19 @@ ApplicationWindow {
                                 border.color: "#aaffffff"
                                 Rectangle { anchors.fill: parent; anchors.margins: 9; radius: 27; color: "transparent"; border.color: "#77ffffff" }
                                 Text { anchors.centerIn: parent; text: "F"; color: "white"; font.pixelSize: 100; font.bold: true }
-                                SequentialAnimation on rotation { loops: Animation.Infinite; NumberAnimation { to: 4; duration: 3600; easing.type: Easing.InOutSine }
-            NumberAnimation { to: -9; duration: 3600; easing.type: Easing.InOutSine } }
+                                SequentialAnimation on rotation {
+                                    loops: Animation.Infinite
+                                    NumberAnimation {
+                                        to: 4
+                                        duration: 3600
+                                        easing.type: Easing.InOutSine
+                                    }
+                                    NumberAnimation {
+                                        to: -9
+                                        duration: 3600
+                                        easing.type: Easing.InOutSine
+                                    }
+                                }
                             }
                         }
                     }
