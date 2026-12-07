@@ -2,7 +2,7 @@
 # Maintainer: rkarrano <rkarzano at mail dot ru>
 
 pkgname=filya
-pkgver=0.5.0
+pkgver=0.5.2
 pkgrel=1
 pkgdesc="Customizable Linux desktop appearance center"
 arch=('x86_64')
