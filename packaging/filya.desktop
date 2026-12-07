@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=FILYA
+GenericName=Linux Customization Center
+Comment=Настройка и оформление Linux
+Exec=filya
+Icon=filya
+Terminal=false
+Categories=Settings;Utility;
+StartupNotify=true
